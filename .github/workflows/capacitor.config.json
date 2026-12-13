@@ -1,0 +1,8 @@
+{
+  "appId": "com.habitflow.app",
+  "appName": "HabitFlow",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#5470FF" }
+  }
+}

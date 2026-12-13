@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5470ff">
+<title>HabitFlow</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400;font-display:swap;src:url(fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Schibsted Grotesk";font-weight:500;font-display:swap;src:url(fonts/schibsted-grotesk-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-weight:500;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Schibsted Grotesk";font-weight:600;font-display:swap;src:url(fonts/schibsted-grotesk-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-weight:600;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Schibsted Grotesk";font-weight:700;font-display:swap;src:url(fonts/schibsted-grotesk-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-weight:700;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Schibsted Grotesk";font-weight:800;font-display:swap;src:url(fonts/schibsted-grotesk-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-weight:800;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1020);--soft:light-dark(#f2f4ff,#161a30);--line:light-dark(#e3e7fb,#262b48);--ink:light-dark(#121528,#eef0ff);--mute:light-dark(#5d6385,#9aa0c4);--brand:#5470ff;--brand2:light-dark(#a6b4ff,#3a4bb8);--zdr:#3b9dff;--roz:#9b5cff;--pra:#f0a020;--dom:#f2557a;--ok:#5470ff;--bad:#f2557a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+h1,h2,h3{line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--brand);color:#fff;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-40px;bottom:-60px;width:260px;height:260px;background:conic-gradient(from 225deg,#a6b4ff 0 25%,transparent 0);opacity:.22;pointer-events:none}
+.top-in{max-width:1240px;margin:auto;padding:calc(20px + max(env(safe-area-inset-top),var(--safe-area-inset-top,0px))) calc(20px + max(env(safe-area-inset-right),var(--safe-area-inset-right,0px))) 26px calc(20px + max(env(safe-area-inset-left),var(--safe-area-inset-left,0px)));display:grid;gap:18px;position:relative;z-index:1}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo span{opacity:.7;font-weight:500}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}
+.icon-btn svg{width:20px;height:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:end}
+.hero h1{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;opacity:.85}
+.ring-wrap{display:flex;gap:16px;align-items:center;justify-content:flex-end}
+.ring{width:118px;height:118px;flex:none}
+.ring circle{fill:none;stroke-width:12}
+.kpis{display:grid;gap:6px;font-size:14px}
+.kpis b{font-size:26px;display:block;line-height:1}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.ring-wrap{justify-content:flex-start}}
+</style>
+<header class="top">
+  <div class="top-in">
+    <div class="bar">
+      <div class="logo">HabitFlow <span>Pro</span></div>
+      <div style="display:flex;gap:8px">
+        <button class="icon-btn" id="themeBtn" aria-label="Przełącz tryb ciemny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+        <button class="icon-btn" id="bellBtn" aria-label="Przypomnienia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1 id="greet">Dzień dobry</h1>
+        <p id="dateLine"></p>
+      </div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.22)"/>
+          <circle id="ringFg" cx="60" cy="60" r="50" stroke="#fff" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .6s"/>
+          <text id="ringTxt" x="60" y="67" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">0%</text>
+        </svg>
+        <div class="kpis">
+          <div><b id="kDone">0/0</b>dziś wykonane</div>
+          <div><b id="kStreak">0</b>najdłuższa aktywna seria</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs-in{max-width:1240px;margin:auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+.tab{border:0;background:none;padding:14px 14px;min-height:48px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--brand);border-color:var(--brand)}
+.tab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dom);margin-left:6px;vertical-align:middle}
+.tab .dot[hidden]{display:none}
+@media(min-width:1000px){.tab[data-v=ai]{display:none}}
+</style>
+<nav class="tabs"><div class="tabs-in" role="tablist">
+  <button class="tab" role="tab" data-v="today" aria-selected="true">Dziś</button>
+  <button class="tab" role="tab" data-v="stats" aria-selected="false">Analityka</button>
+  <button class="tab" role="tab" data-v="ai" aria-selected="false">Asystent Flow<span class="dot" id="aiDot" hidden></span></button>
+  <button class="tab" role="tab" data-v="settings" aria-selected="false">Ustawienia</button>
+</div></nav>
+
+<style>
+.main{max-width:1240px;margin:auto;padding:20px 16px calc(60px + max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)));display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:1000px){.main{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.side{position:sticky;top:64px;align-self:start}.view[data-v=ai]{display:none!important}}
+.view[hidden]{display:none}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.sec-h h2{font-size:26px;letter-spacing:-.02em}
+.btn{border:0;border-radius:14px;min-height:44px;padding:0 18px;font-weight:700;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:36px;font-size:14px;font-weight:600;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:10px}
+.habit{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 14px 14px 0;border-radius:18px;background:var(--soft);overflow:hidden}
+.habit .stripe{align-self:stretch;background:var(--c)}
+.habit h3{font-size:17px;font-weight:700}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;align-items:center}
+.cat{color:var(--c);font-weight:700}
+.flame{display:inline-flex;gap:3px;align-items:center;font-weight:700;color:var(--ink)}
+.flame svg{width:14px;height:14px;fill:var(--pra)}
+.flame.cold svg{fill:var(--mute)}
+.wk{display:flex;gap:4px;margin-top:8px}
+.wk i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.wk i.d{background:var(--c)}.wk i.f{background:transparent;box-shadow:inset 0 0 0 2px var(--bad)}
+.acts{display:flex;gap:6px}
+.st{width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:var(--mute)}
+.st svg{width:20px;height:20px}
+.st.on.ok{background:var(--c);border-color:var(--c);color:#fff}
+.st.on.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.habit.done h3{text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px}
+.del{border:0;background:none;color:var(--mute);font-size:13px;padding:0;text-decoration:underline;min-height:auto}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:18px;text-align:center;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<main class="main">
+<div>
+<section class="view" data-v="today">
+  <div class="sec-h"><h2>Twoje nawyki</h2><button class="btn" id="addBtn">+ Nowy nawyk</button></div>
+  <div class="chips" id="filters"></div>
+  <div class="list" id="list"></div>
+  <p class="note" id="sampleNote" hidden>Na start wczytano przykładowe nawyki i historię z ostatnich dwóch tygodni. Wyczyścisz je w Ustawieniach.</p>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.card{background:var(--soft);border-radius:18px;padding:16px}
+.card b{display:block;font-size:34px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.card span{font-size:13px;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.day{text-align:center;font-size:13px;color:var(--mute)}
+.day .bub{aspect-ratio:1;border-radius:50%;margin:0 auto 6px;max-width:56px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0)}
+.day .bub i{width:72%;height:72%;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--ink);font-style:normal}
+.day.today{color:var(--brand);font-weight:700}
+.report{border-radius:20px;padding:20px;background:var(--brand);color:#fff;margin-bottom:24px}
+.report h3{font-size:22px;margin-bottom:8px}
+.report p{margin:0;opacity:.92}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--c);border-radius:6px}
+</style>
+<section class="view" data-v="stats" hidden>
+  <div class="sec-h"><h2>Centrum analityki</h2></div>
+  <div class="cards" id="cards"></div>
+  <h3 style="font-size:18px;margin-bottom:12px">Ostatnie 7 dni</h3>
+  <div class="week" id="week"></div>
+  <div class="report" id="report"></div>
+  <h3 style="font-size:18px;margin-bottom:12px">Skuteczność wg kategorii (7 dni)</h3>
+  <div class="rows" id="catRows"></div>
+</section>
+
+<style>
+.set{display:grid;gap:22px}
+.set h3{font-size:18px;margin-bottom:8px}
+.times{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.time{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:6px 6px 6px 14px;font-weight:700}
+.time button{border:0;background:var(--bg);border-radius:50%;width:30px;height:30px;color:var(--mute)}
+.inline{display:flex;gap:8px;flex-wrap:wrap}
+.field{border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:0 12px;font-size:16px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.switch[hidden]{display:none}
+.switch input{width:22px;height:22px;accent-color:var(--brand)}
+</style>
+<section class="view" data-v="settings" hidden>
+  <div class="sec-h"><h2>Ustawienia</h2></div>
+  <div class="set">
+    <div>
+      <h3>Godziny przypomnień</h3>
+      <div class="times" id="times"></div>
+      <form class="inline" id="timeForm"><input class="field" type="time" id="timeIn" value="08:00" aria-label="Godzina przypomnienia"><button class="btn">Dodaj godzinę</button></form>
+      <p class="note">O każdej z tych godzin asystent Flow sprawdzi, co zostało do zrobienia, i wyśle przypomnienie (w aplikacji oraz jako powiadomienie systemowe, jeśli je włączysz).</p>
+    </div>
+    <div>
+      <label class="switch"><span><b>Tryb ciemny</b><br><span class="note" style="margin:0">Mniej zmęczenia wzroku, oszczędność baterii na ekranach OLED.</span></span><input type="checkbox" id="darkChk"></label>
+      <label class="switch"><span><b>Powiadomienia systemowe</b><br><span class="note" style="margin:0" id="notifInfo">Wymagają zgody przeglądarki lub systemu Android.</span></span><input type="checkbox" id="notifChk"></label>
+      <label class="switch" id="cloudRow"><span><b>Inteligentne odpowiedzi Claude</b><br><span class="note" style="margin:0">Na pytania w czacie odpowiada Claude, otrzymując skrót Twoich nawyków. Wyłączone: asystent działa w 100% lokalnie.</span></span><input type="checkbox" id="cloudChk"></label>
+    </div>
+    <div>
+      <h3>Dane</h3>
+      <p class="note" style="margin-top:0">Wszystko zapisywane jest lokalnie na tym urządzeniu (localStorage) — nic nie trafia na serwer.</p>
+      <div class="inline"><button class="btn ghost" id="exportBtn">Kopiuj kopię zapasową (JSON)</button><button class="btn ghost" id="wipeBtn" style="color:var(--bad)">Wyczyść wszystkie dane</button></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.side{display:flex;flex-direction:column;min-height:0}
+.ai{display:flex;flex-direction:column;border-radius:24px;background:var(--soft);overflow:hidden;height:min(640px,calc(100dvh - 100px - max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px))));min-height:460px}
+.ai-h{display:flex;gap:12px;align-items:center;padding:16px 18px;background:var(--ink);color:var(--bg)}
+.av{width:42px;height:42px;border-radius:14px;background:var(--brand);display:grid;place-items:center;flex:none}
+.av svg{width:24px;height:24px}
+.ai-h b{display:block;font-size:17px}
+.ai-h small{opacity:.7;font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;white-space:pre-wrap;line-height:1.45}
+.m.bot{background:var(--bg);border-top-left-radius:6px;align-self:flex-start}
+.m.me{background:var(--brand);color:#fff;border-top-right-radius:6px;align-self:flex-end}
+.m.alert{background:var(--brand);color:#fff;border-top-left-radius:6px}
+.m time{display:block;font-size:11px;opacity:.6;margin-top:4px}
+.qs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px}
+.qs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;min-height:36px}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--bg)}
+.compose input{flex:1;border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:44px;background:var(--soft);font-size:16px}
+.typing{opacity:.6;font-style:italic}
+</style>
+<aside class="side view" data-v="ai-side" id="aiPanel">
+  <div class="ai">
+    <div class="ai-h">
+      <div class="av"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></div>
+      <div><b>Flow — Twój asystent</b><small id="aiMode">Działa lokalnie • przypomina o nawykach</small></div>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="qs" id="qs"></div>
+    <form class="compose" id="compose"><input id="ask" placeholder="Zapytaj Flow, np. „co mi zostało?”" autocomplete="off" aria-label="Wiadomość do asystenta"><button class="btn" aria-label="Wyślij">↑</button></form>
+  </div>
+</aside>
+</main>
+
+<style>
+.ovl{position:fixed;inset:0;background:rgba(10,12,30,.5);display:grid;place-items:center;padding:16px;z-index:20}
+.ovl[hidden]{display:none}
+.dlg{background:var(--bg);border-radius:24px;padding:22px;width:min(440px,100%);display:grid;gap:14px}
+.dlg h2{font-size:24px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cats label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:600;cursor:pointer}
+.cats input{accent-color:var(--c)}
+.cats label:has(input:checked){border-color:var(--c);color:var(--c)}
+.toast{position:fixed;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;z-index:30;max-width:calc(100% - 32px);font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+</style>
+<div class="ovl" id="ovl" hidden>
+  <form class="dlg" id="habitForm">
+    <h2>Nowy nawyk</h2>
+    <input class="field" id="hName" placeholder="np. 10 minut medytacji" maxlength="60" required aria-label="Nazwa nawyku">
+    <div class="cats" id="catPick"></div>
+    <div class="inline" style="justify-content:flex-end"><button type="button" class="btn ghost" id="cancelBtn">Anuluj</button><button class="btn">Dodaj</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const CATS={zdr:{n:"Zdrowie",c:"var(--zdr)"},roz:{n:"Rozwój",c:"var(--roz)"},pra:{n:"Praca",c:"var(--pra)"},dom:{n:"Dom",c:"var(--dom)"}};
+const KEY="habitflow.v4";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dk=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>dk(new Date());
+const DAYS=["nd","pn","wt","śr","cz","pt","sb"];
+const FLAME='<svg viewBox="0 0 24 24"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 10.5 11C10 7 12 2 12 2z"/></svg>';
+
+const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+const LNp=()=>NATIVE?(CAP.Plugins&&CAP.Plugins.LocalNotifications)||(CAP.registerPlugin&&CAP.registerPlugin("LocalNotifications")):null;
+let S;
+function seed(){
+  const hs=[["Wypij 2 l wody","zdr"],["30 minut ruchu","zdr"],["Czytanie 20 stron","roz"],["Nauka angielskiego","roz"],["Plan dnia przed 9:00","pra"],["Porządek w kuchni","dom"]];
+  const habits=hs.map((h,i)=>({id:"h"+i,name:h[0],cat:h[1],created:dk(addDays(new Date(),-14))}));
+  const log={};const r=[.92,.7,.8,.55,.85,.65];
+  for(let i=14;i>=1;i--){const k=dk(addDays(new Date(),-i));log[k]={};habits.forEach((h,j)=>{const x=Math.sin(i*7.1+j*3.3)*.5+.5;log[k][h.id]=x<r[j]?"done":(x<r[j]+.2?"failed":undefined);if(!log[k][h.id])delete log[k][h.id]})}
+  log[today()]={h0:"done",h4:"done"};
+  return {habits,log,reminders:["08:00","20:00"],dark:null,notif:false,cloud:true,chat:[],fired:{},sample:true};
+}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load();
+
+const status=(k,id)=>(S.log[k]||{})[id]||"pending";
+function setStatus(id,st){const k=today();S.log[k]=S.log[k]||{};if(S.log[k][id]===st)delete S.log[k][id];else S.log[k][id]=st;save();renderAll();
+  if(S.log[k][id]==="done"){const h=S.habits.find(x=>x.id===id);const s=streak(id);if(s>0&&[3,7,14,21,30,50,100].includes(s))bot(`Brawo! „${h.name}” — seria ${s} dni z rzędu. Płomień płonie 🔥`,true);
+    if(todayStats().pending===0&&todayStats().total)bot("Wszystkie nawyki na dziś odhaczone. Świetna robota — odpocznij z czystym sumieniem.",true)}}
+function streak(id){let d=new Date();if(status(dk(d),id)!=="done")d=addDays(d,-1);let n=0;while(status(dk(d),id)==="done"){n++;d=addDays(d,-1)}return n}
+function best(id){const ks=Object.keys(S.log).sort();let b=0,c=0,prev=null;for(const k of ks){if(S.log[k][id]==="done"){c=(prev&&dk(addDays(new Date(prev+"T12:00"),1))===k)?c+1:1;b=Math.max(b,c);prev=k}else{c=0;prev=null}}return b}
+function todayStats(){const k=today();let d=0,f=0;S.habits.forEach(h=>{const s=status(k,h.id);if(s==="done")d++;else if(s==="failed")f++});return{done:d,failed:f,total:S.habits.length,pending:S.habits.length-d-f}}
+function weekData(){const out=[];for(let i=6;i>=0;i--){const d=addDays(new Date(),-i);const k=dk(d);const act=S.habits.filter(h=>h.created<=k);let n=0;act.forEach(h=>{if(status(k,h.id)==="done")n++});out.push({d,k,p:act.length?Math.round(n/act.length*100):0,n,t:act.length})}return out}
+function weighted(){const w=weekData();let a=0,b=0;w.forEach((x,i)=>{if(!x.t)return;const wt=i+1;a+=x.p*wt;b+=wt});return b?Math.round(a/b):0}
+function reportText(p){
+  if(p>=90)return["Tytanowa dyscyplina","Utrzymujesz "+p+"% skuteczności. To poziom, na którym nawyki stają się automatyczne — nie zmieniaj niczego."];
+  if(p>=70)return["Solidny tydzień",p+"% to bardzo dobry wynik. Zobacz, która kategoria odstaje, i zaplanuj ją na porę, w której masz najwięcej energii."];
+  if(p>=45)return["Jest postęp, ale chwiejny",p+"% — część nawyków wypada. Zmniejsz próg wejścia: zamiast 30 minut ustaw 10. Ważniejsza jest ciągłość niż objętość."];
+  return["Uwaga: spadek motywacji","Tylko "+p+"% w tym tygodniu. Wybierz jeden najważniejszy nawyk i skup się na nim przez 3 dni, a resztę potraktuj jako bonus."];
+}
+
+/* theme */
+function applyTheme(){const r=document.documentElement;if(S.dark===true)r.dataset.theme="dark";else if(S.dark===false)r.dataset.theme="light";$("#darkChk").checked=S.dark===true||(S.dark===null&&matchMedia("(prefers-color-scheme:dark)").matches)}
+$("#themeBtn").onclick=()=>{S.dark=!$("#darkChk").checked;save();applyTheme()};
+$("#darkChk").onchange=e=>{S.dark=e.target.checked;save();applyTheme()};
+
+/* header */
+function renderHead(){const h=new Date().getHours();$("#greet").textContent=h<5?"Dobranoc":h<12?"Dzień dobry":h<18?"Miłego popołudnia":"Dobry wieczór";
+  $("#dateLine").textContent=new Date().toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long"})+" • każdy dzień to nowy punkt serii";
+  const t=todayStats();const p=t.total?Math.round(t.done/t.total*100):0;$("#ringFg").setAttribute("stroke-dashoffset",314-314*p/100);$("#ringTxt").textContent=p+"%";$("#kDone").textContent=t.done+"/"+t.total;
+  $("#kStreak").textContent=Math.max(0,...S.habits.map(h=>streak(h.id)))+" dni"}
+
+/* today list */
+let filter="all";
+function renderFilters(){$("#filters").innerHTML=[["all","Wszystkie"],...Object.entries(CATS).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${n}</button>`).join("")}
+$("#filters").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;renderFilters();renderList()};
+function renderList(){const k=today();const hs=S.habits.filter(h=>filter==="all"||h.cat===filter);
+  if(!hs.length){$("#list").innerHTML=`<div class="empty">Brak nawyków${filter!=="all"?" w tej kategorii":""}. Dodaj pierwszy — Flow zajmie się przypomnieniami.</div>`;return}
+  $("#list").innerHTML=hs.map(h=>{const s=status(k,h.id),st=streak(h.id),c=CATS[h.cat];
+    const dots=[6,5,4,3,2,1,0].map(i=>{const v=status(dk(addDays(new Date(),-i)),h.id);return`<i class="${v==="done"?"d":v==="failed"?"f":""}" title="${DAYS[addDays(new Date(),-i).getDay()]}"></i>`}).join("");
+    return`<div class="habit ${s==="done"?"done":""}" style="--c:${c.c}"><div class="stripe"></div><div><h3>${esc(h.name)}</h3>
+    <div class="meta"><span class="cat">${c.n}</span><span class="flame ${st?"":"cold"}">${FLAME}${st} dni</span><span>rekord ${best(h.id)}</span><button class="del" data-del="${h.id}">usuń</button></div><div class="wk">${dots}</div></div>
+    <div class="acts"><button class="st ok ${s==="done"?"on":""}" data-id="${h.id}" data-s="done" aria-label="Wykonane: ${esc(h.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button>
+    <button class="st no ${s==="failed"?"on":""}" data-id="${h.id}" data-s="failed" aria-label="Ominięte: ${esc(h.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>`}).join("");
+  $("#sampleNote").hidden=!S.sample}
+$("#list").onclick=e=>{const b=e.target.closest("[data-s]");if(b)return setStatus(b.dataset.id,b.dataset.s);const d=e.target.closest("[data-del]");if(d){const h=S.habits.find(x=>x.id===d.dataset.del);undoBuf=JSON.stringify(S);S.habits=S.habits.filter(x=>x!==h);save();renderAll();toast(`Usunięto „${h.name}”`,true)}};
+
+/* stats */
+function renderStats(){const w=weekData(),p=weighted();const t=todayStats();
+  const cards=[[p+"%","ważona skuteczność 7 dni"],[Math.max(0,...S.habits.map(h=>streak(h.id)))+"","najdłuższa aktywna seria"],[Math.max(0,...S.habits.map(h=>best(h.id)))+"","rekord serii"],[w.reduce((a,x)=>a+x.n,0)+"","wykonań w tygodniu"]];
+  $("#cards").innerHTML=cards.map(c=>`<div class="card"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+  $("#week").innerHTML=w.map((x,i)=>`<div class="day ${i===6?"today":""}"><div class="bub" style="--p:${x.p}"><i>${x.p}</i></div>${i===6?"dziś":DAYS[x.d.getDay()]}</div>`).join("");
+  const [h,txt]=reportText(p);$("#report").innerHTML=`<h3>Raport tygodniowy: ${h}</h3><p>${txt}</p>`;
+  $("#catRows").innerHTML=Object.entries(CATS).map(([k,c])=>{const hs=S.habits.filter(h=>h.cat===k);let a=0,b=0;w.forEach(x=>hs.forEach(h=>{if(h.created<=x.k){b++;if(status(x.k,h.id)==="done")a++}}));const v=b?Math.round(a/b*100):0;
+    return`<div class="row" style="--c:${c.c}"><span><b class="cat">${c.n}</b></span><div class="track"><i style="width:${v}%"></i></div><b>${b?v+"%":"—"}</b></div>`}).join("")}
+
+/* settings */
+function renderSettings(){$("#times").innerHTML=S.reminders.sort().map(t=>`<span class="time">${t}<button data-t="${t}" aria-label="Usuń ${t}">×</button></span>`).join("")||'<span class="note">Brak przypomnień.</span>';
+  $("#notifChk").checked=!!S.notif;$("#cloudChk").checked=!!S.cloud}
+$("#times").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;S.reminders=S.reminders.filter(x=>x!==b.dataset.t);save();renderSettings();scheduleNative()};
+$("#timeForm").onsubmit=e=>{e.preventDefault();const v=$("#timeIn").value;if(v&&!S.reminders.includes(v)){S.reminders.push(v);save();renderSettings();scheduleNative();toast("Przypomnienie o "+v+" ustawione")}};
+$("#notifChk").onchange=async e=>{S.notif=e.target.checked;save();if(S.notif){const ok=await askNotif();if(!ok){$("#notifInfo").textContent="To środowisko nie pozwala na powiadomienia systemowe — przypomnienia pojawią się w aplikacji. Włącz je w ustawieniach Androida: Aplikacje → HabitFlow → Powiadomienia."}else scheduleNative()}};
+$("#cloudChk").onchange=e=>{S.cloud=e.target.checked;save();updMode()};
+$("#exportBtn").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({habits:S.habits,log:S.log,reminders:S.reminders}));toast("Kopia skopiowana do schowka")}catch(e){toast("Nie udało się skopiować")}};
+let wipeArm=0;$("#wipeBtn").onclick=e=>{if(Date.now()-wipeArm>4000){wipeArm=Date.now();e.target.textContent="Kliknij ponownie, aby potwierdzić";return}S={habits:[],log:{},reminders:["08:00","20:00"],dark:S.dark,notif:S.notif,cloud:S.cloud,chat:[],fired:{},sample:false};save();e.target.textContent="Wyczyść wszystkie dane";renderAll();renderChat();greetBot();toast("Dane wyczyszczone")};
+
+/* add habit */
+$("#catPick").innerHTML=Object.entries(CATS).map(([k,c],i)=>`<label style="--c:${c.c}"><input type="radio" name="cat" value="${k}" ${i?"":"checked"}>${c.n}</label>`).join("");
+$("#addBtn").onclick=()=>{$("#ovl").hidden=false;$("#hName").value="";$("#hName").focus()};
+$("#cancelBtn").onclick=()=>$("#ovl").hidden=true;
+$("#ovl").onclick=e=>{if(e.target.id==="ovl")$("#ovl").hidden=true};
+$("#habitForm").onsubmit=e=>{e.preventDefault();addHabit($("#hName").value.trim(),new FormData(e.target).get("cat"));$("#ovl").hidden=true};
+function addHabit(name,cat){if(!name)return;const h={id:"h"+Date.now().toString(36),name,cat,created:today()};S.habits.push(h);save();renderAll();bot(`Dodałem „${name}” (${CATS[cat].n}). Przypomnę o nim o ${S.reminders.join(" i ")||"wybranej godzinie — ustaw ją w Ustawieniach"}.`);return h}
+
+/* toast + undo */
+let undoBuf=null,tt;
+function toast(msg,undo){const t=$("#toast");t.innerHTML=esc(msg)+(undo?' <button class="del" style="color:inherit;margin-left:10px" id="undoBtn">Cofnij</button>':"");t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500);
+  if(undo)$("#undoBtn").onclick=()=>{S=JSON.parse(undoBuf);save();renderAll();t.hidden=true}}
+
+/* tabs */
+const isWide=()=>matchMedia("(min-width:1000px)").matches;
+function show(v){document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));
+  document.querySelectorAll(".main>div>.view").forEach(s=>s.hidden=s.dataset.v!==v);
+  $("#aiPanel").hidden=!(isWide()||v==="ai");if(v==="ai"){$("#aiDot").hidden=true;$("#ask").focus({preventScroll:true})}
+  const tg=$(".main>div");tg.hidden=(v==="ai"&&!isWide());cur=v}
+let cur="today";
+$(".tabs-in").onclick=e=>{const t=e.target.closest(".tab");if(t)show(t.dataset.v)};
+matchMedia("(min-width:1000px)").addEventListener("change",()=>show(cur==="ai"&&isWide()?"today":cur));
+$("#bellBtn").onclick=()=>show("settings");
+
+/* ===== Asystent Flow ===== */
+const fmtT=d=>pad(d.getHours())+":"+pad(d.getMinutes());
+function push(role,text,alert){S.chat.push({role,text,t:Date.now(),alert:!!alert});if(S.chat.length>80)S.chat=S.chat.slice(-80);save();renderChat();if(role==="bot"&&!isWide()&&cur!=="ai")$("#aiDot").hidden=false}
+const bot=(t,a)=>push("bot",t,a);
+function renderChat(){$("#msgs").innerHTML=S.chat.map(m=>`<div class="m ${m.role==="me"?"me":m.alert?"alert":"bot"}">${esc(m.text)}<time>${fmtT(new Date(m.t))}</time></div>`).join("");$("#msgs").scrollTop=1e9}
+const QUICK=["Co mi zostało na dziś?","Moje serie","Raport tygodniowy","Motywacja","Przypomnij mi o 21:30","Co potrafisz?"];
+$("#qs").innerHTML=QUICK.map(q=>`<button type="button">${q}</button>`).join("");
+$("#qs").onclick=e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)};
+$("#compose").onsubmit=e=>{e.preventDefault();const v=$("#ask").value.trim();if(v){$("#ask").value="";ask(v)}};
+
+function pendingList(){const k=today();return S.habits.filter(h=>status(k,h.id)==="pending")}
+function atRisk(){const k=today();return S.habits.filter(h=>status(k,h.id)==="pending"&&streak(h.id)>=2)}
+const TIPS=["Zasada dwóch minut: zacznij od wersji nawyku, która trwa dwie minuty. Rozpęd przyjdzie sam.","Łącz nawyki w pary: „po porannej kawie — 10 stron książki”. Istniejąca rutyna staje się wyzwalaczem.","Nie przerywaj serii dwa razy z rzędu. Jeden słabszy dzień to przypadek, dwa to początek nowego nawyku.","Przygotuj otoczenie wieczorem: buty przy drzwiach, książka na poduszce. Mniej tarcia, więcej działania.","Świętuj małe zwycięstwa — odhaczenie nawyku to sygnał dla mózgu, że warto to powtórzyć."];
+
+function localAnswer(q){const s=q.toLowerCase();const t=todayStats();
+  let m=s.match(/(\d{1,2})[:.](\d{2})/)||s.match(/o (\d{1,2})(?!\d)/);
+  if(/przypom|budzik|ustaw/.test(s)&&m){const hh=pad(Math.min(23,+m[1])),mm=m[2]?pad(Math.min(59,+m[2])):"00";const v=hh+":"+mm;if(!S.reminders.includes(v)){S.reminders.push(v);save();renderSettings();scheduleNative()}return`Gotowe — przypomnę Ci o ${v}. Aktywne godziny: ${S.reminders.sort().join(", ")}.`}
+  m=s.match(/dodaj (?:nawyk )?(.+)/);if(m){const name=m[1].replace(/^["„]|["”]$/g,"");const cat=/bieg|wod|sen|ćwicz|zdrow|spacer|joga/.test(name)?"zdr":/prac|mail|projekt|plan/.test(name)?"pra":/sprząt|dom|pranie|kuch|zakup/.test(name)?"dom":"roz";addHabit(name.charAt(0).toUpperCase()+name.slice(1),cat);return null}
+  if(/zosta|dziś|dzis|plan|zrobi|lista/.test(s)){const p=pendingList();if(!S.habits.length)return"Nie masz jeszcze nawyków. Napisz np. „dodaj spacer 20 minut”.";if(!p.length)return`Na dziś wszystko zamknięte: ${t.done} wykonanych${t.failed?", "+t.failed+" ominiętych":""}. Pięknie!`;
+    return`Zostało ${p.length} z ${t.total}:\n`+p.map(h=>"• "+h.name+(streak(h.id)?` (seria ${streak(h.id)} 🔥)`:"")).join("\n")+(atRisk().length?`\n\nNajpierw ratuj serie: ${atRisk().map(h=>h.name).join(", ")}.`:"")}
+  if(/seri|streak|płom|plom|rekord/.test(s)){if(!S.habits.length)return"Brak nawyków — brak serii. Dodaj pierwszy!";return S.habits.map(h=>`• ${h.name}: ${streak(h.id)} dni (rekord ${best(h.id)})`).join("\n")}
+  if(/raport|tydzie|statyst|skutecz|wynik/.test(s)){const p=weighted();const [h,x]=reportText(p);return`${h}.\n${x}`}
+  if(/motyw|nie chce|leń|len|zmęcz|zmecz|porad|tip|wskaz/.test(s))return TIPS[Math.floor(Math.random()*TIPS.length)];
+  if(/godzin|przypomnie/.test(s))return`Przypominam o: ${S.reminders.sort().join(", ")||"brak godzin"}. Napisz np. „przypomnij mi o 7:30”, aby dodać kolejną.`;
+  if(/cześć|czesc|hej|siema|witaj/.test(s))return"Cześć! Jestem Flow. Pilnuję Twoich serii i przypominam o nawykach. Zapytaj „co mi zostało?”.";
+  return"Potrafię:\n• powiedzieć, co zostało na dziś,\n• pokazać serie i rekordy,\n• przygotować raport tygodniowy,\n• ustawić przypomnienie („przypomnij mi o 7:30”),\n• dodać nawyk („dodaj spacer 20 minut”),\n• podrzucić wskazówkę, gdy brakuje motywacji.";
+}
+
+let sample=null,busy=false;
+function updMode(){$("#aiMode").textContent=(S.cloud&&sample)?"Claude + lokalne przypomnienia":"Działa lokalnie • przypomina o nawykach"}
+function summary(){const k=today();return{data:today(),godzina:fmtT(new Date()),przypomnienia:S.reminders,skutecznosc7dni:weighted()+"%",nawyki:S.habits.map(h=>({nazwa:h.name,kategoria:CATS[h.cat].n,dzis:{pending:"do zrobienia",done:"wykonane",failed:"ominięte"}[status(k,h.id)],seria:streak(h.id),rekord:best(h.id)}))}}
+async function ask(q){if(busy)return;push("me",q);
+  const local=/przypom.*\d|^dodaj |zosta|seri|raport|godzin/.test(q.toLowerCase());
+  if(!(S.cloud&&sample)||local){const a=localAnswer(q);if(a)setTimeout(()=>bot(a),250);return}
+  busy=true;const el=document.createElement("div");el.className="m bot typing";el.textContent="Flow myśli…";$("#msgs").append(el);$("#msgs").scrollTop=1e9;
+  const hist=S.chat.slice(-8).map(m=>({role:m.role==="me"?"user":"assistant",content:m.text}));
+  if(hist[0]&&hist[0].role!=="user")hist.shift();
+  hist[hist.length-1]={role:"user",content:`Jesteś Flow — ciepły, zwięzły asystent w aplikacji HabitFlow do budowania nawyków. Odpowiadaj po polsku, maksymalnie 4–5 krótkich zdań lub punktów, bez nagłówków i markdownu. Opieraj się na danych użytkownika poniżej; nie wymyślaj nawyków, których nie ma. Możesz motywować, przypominać o seriach zagrożonych przerwaniem i proponować drobne usprawnienia.\n\nDane (JSON): ${JSON.stringify(summary())}\n\nPytanie: ${q}`};
+  try{const r=await sample(hist,{cache:false,modelTier:"quick",onText:({text})=>{el.classList.remove("typing");el.textContent=text}});el.remove();bot(r.text.trim())}
+  catch(e){el.remove();if(e&&e.code==="not_granted"){sample=null;updMode()}const a=localAnswer(q);bot((a||"")+(e&&e.code==="rate_limited"?"\n\n(Claude chwilowo niedostępny — odpowiedź lokalna.)":""))}
+  busy=false}
+
+/* proactive reminders */
+function reminderMsg(time){const p=pendingList(),r=atRisk(),t=todayStats();const h=+time.slice(0,2);
+  if(!S.habits.length)return null;
+  if(!p.length)return`${time} — wszystko na dziś zrobione (${t.done}/${t.total}). Trzymaj tak dalej!`;
+  if(h<12)return`Dzień dobry! Plan na dziś: ${p.map(x=>x.name).join(", ")}.`+(r.length?` Pilnuj serii: ${r.map(x=>`${x.name} (${streak(x.id)} dni)`).join(", ")}.`:"")+" Zacznij od najłatwiejszego.";
+  if(h>=18)return`${time} — czas uzupełnić dzień. Zostało ${p.length}: ${p.map(x=>x.name).join(", ")}.`+(r.length?` Nie trać płomienia — ${r[0].name} ma już ${streak(r[0].id)} dni serii!`:"")+" Jeśli coś dziś odpada, oznacz je jako ominięte.";
+  return`${time} — zrobione ${t.done}/${t.total}. Następny krok: ${p[0].name}.`}
+function sysNotify(body){if(!S.notif)return;try{if("Notification"in window&&Notification.permission==="granted")new Notification("HabitFlow • Flow",{body})}catch(e){}}
+async function askNotif(){try{const LN=LNp();if(LN){const r=await LN.requestPermissions();return r.display==="granted"}if("Notification"in window){const r=await Notification.requestPermission();return r==="granted"}}catch(e){}return false}
+async function scheduleNative(){/* wersja APK: Capacitor @capacitor/local-notifications planuje powiadomienia także przy zamkniętej aplikacji */
+  try{const LN=LNp();if(!LN||!S.notif)return;const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+    await LN.schedule({notifications:S.reminders.map((t,i)=>({id:100+i,title:"HabitFlow • Flow",body:+t.slice(0,2)<12?"Dzień dobry! Zajrzyj do planu nawyków na dziś.":"Czas uzupełnić dzisiejsze nawyki — nie trać serii!",schedule:{on:{hour:+t.slice(0,2),minute:+t.slice(3)},allowWhileIdle:true}}))})}catch(e){}}
+function tick(){const now=new Date(),k=today(),hm=fmtT(now);S.fired[k]=S.fired[k]||[];
+  for(const t of S.reminders){if(t<=hm&&!S.fired[k].includes(t)){S.fired[k].push(t);const late=(now-new Date(k+"T"+t))>15*60e3;const msg=reminderMsg(t);if(msg){bot(late?msg.replace(/^\d\d:\d\d — /,""):msg,true);if(!late){sysNotify(msg);toast("Flow: "+msg.slice(0,90)+(msg.length>90?"…":""))}}}}
+  Object.keys(S.fired).forEach(x=>{if(x<dk(addDays(now,-2)))delete S.fired[x]});save();
+  if(dk(now)!==lastDay){lastDay=dk(now);renderAll()}}
+let lastDay=today();
+function greetBot(){if(S.chat.length)return;bot("Cześć, jestem Flow — Twój asystent nawyków. Będę przypominać o godzinach "+S.reminders.join(" i ")+", pilnować serii i co tydzień podsumuję postępy. Zapytaj mnie o cokolwiek albo użyj podpowiedzi poniżej.");
+  if(S.habits.length){const p=weighted();bot(`Szybki przegląd: skuteczność z ostatnich 7 dni to ${p}%. ${reportText(p)[1]}`)}}
+
+function renderAll(){renderHead();renderFilters();renderList();renderStats();renderSettings()}
+applyTheme();renderAll();renderChat();greetBot();show("today");tick();setInterval(tick,30e3);
+if(NATIVE){$("#cloudRow").hidden=true;if(!S.askedNotif){S.askedNotif=true;save();askNotif().then(ok=>{S.notif=ok;save();renderSettings();if(ok){scheduleNative();toast("Powiadomienia włączone — Flow przypomni o "+S.reminders.join(" i "))}})}else scheduleNative()}
+/* Claude (gdy dostępny) */
+(async()=>{try{if(!NATIVE&&window.claude&&claude.use){sample=await claude.use("sample");updMode()}}catch(e){}})();
+}
+</script>
+</body>
+</html>
